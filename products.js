@@ -3,9 +3,9 @@
 // Update flavors, availability, and portal visibility here.
 // All portals read from this file.
 // ============================================================
- 
+
 const PRODUCTS = {
- 
+
   pops: {
     label: "Mac Pops",
     description: "10-count clamshell",
@@ -38,12 +38,10 @@ const PRODUCTS = {
         //{ id: "spider-web-n",  name: "Cotton Candy Spider Web", sku: "Cotton Candy Spider Web",  available: false, seasonal: true },
         { id: "gingerbread-n",  name: "Gingerbread", sku: "Gingerbread",  available: true, seasonal: true },
         { id: "sugar-cookie-n",  name: "Sugar Cookie", sku: "Sugar Cookie",  available: true, seasonal: true },
-
-   
       ]
     }
   },
- 
+
   macarons: {
     label: "Macarons",
     description: "24-count clamshell",
@@ -56,26 +54,48 @@ const PRODUCTS = {
       ]
     }
   },
- 
+
+  // ============================================================
+  // TRUFFLES — new line, 18 per box.
+  // EDIT THE FLAVORS BELOW to your real truffle flavors.
+  // Same rules as pops/macs: set available:true to show a flavor,
+  // false (or comment the line out with //) to hide it.
+  // Give each a unique id; the portal looks for an image at
+  // images/<id>.png and falls back to a chocolate icon if none.
+  // ============================================================
+  truffles: {
+    label: "Truffles",
+    description: "18-count box",
+    trufflesPerCase: 18,
+    flavors: {
+      natural: [
+        { id: "dark-chocolate-truffle-n",   name: "Dark Chocolate",    sku: "Dark Chocolate Truffle",    available: true },
+        { id: "milk-chocolate-truffle-n",   name: "Milk Chocolate",    sku: "Milk Chocolate Truffle",    available: true },
+        { id: "sea-salt-caramel-truffle-n", name: "Sea Salt Caramel",  sku: "Sea Salt Caramel Truffle",  available: true },
+        // Add more truffle flavors here, same pattern:
+        // { id: "hazelnut-truffle-n", name: "Hazelnut", sku: "Hazelnut Truffle", available: true },
+      ]
+    }
+  },
+
   printed_macarons: {
     label: "Printed Macarons",
     description: "Custom printed - requires approval",
     portalAccess: ["full"],
     requiresApproval: true,
   }
- 
+
 };
- 
+
 const ORDER_RULES = {
   minCases: 8,
   caseIncrement: 1,
   totalMultiple: 8,
 };
- 
+
 const PORTAL_ACCESS = {
   "portal-a": "pops_macs",
 };
- 
+
 // Export for use in portal and sales interface
 if (typeof module !== 'undefined') module.exports = { PRODUCTS, ORDER_RULES, PORTAL_ACCESS };
- 
