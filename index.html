@@ -28,6 +28,10 @@
   --teal-dark: #2A6B65;
   --teal-light: #E0F0EE;
   --teal-mid: #7DBFB9;
+  --truffle: #8B5E3C;
+  --truffle-dark: #6B4626;
+  --truffle-light: #F1E7DF;
+  --truffle-mid: #C7A98C;
   --navy: #1E2235;
   --grey: #6B7280;
   --grey-light: #F3F4F6;
@@ -89,6 +93,7 @@ header {
 }
 .pops-icon { background: var(--teal-light); }
 .macs-icon { background: var(--pink-light); }
+.truffles-icon { background: var(--truffle-light); }
  
 .product-section-title {
   font-family: 'Playfair Display', serif;
@@ -100,6 +105,7 @@ header {
 }
 .pops-tag { background: var(--teal-light); color: var(--teal-dark); }
 .macs-tag { background: var(--pink-light); color: #B03060; }
+.truffles-tag { background: var(--truffle-light); color: var(--truffle-dark); }
  
 .product-section-sub { font-size: 13px; color: var(--grey); margin-bottom: 20px; line-height: 1.6; padding-left: 60px; }
  
@@ -135,6 +141,14 @@ header {
 .macs-grid .qty-btn { border-color:var(--pink); color:var(--pink); }
 .macs-grid .qty-btn:hover { background:var(--pink); color:white; }
 .macs-grid .qty-controls { border-top-color:rgba(232,67,122,0.2); }
+
+/* Truffle cards — chocolate selection */
+.truffles-grid .flavor-card:hover:not(.unavailable) { border-color:var(--truffle-mid); }
+.truffles-grid .flavor-card.selected { border-color:var(--truffle); background:var(--truffle-light); box-shadow:0 0 0 1px var(--truffle), var(--shadow-md); }
+.truffles-grid .check-mark { background:var(--truffle); }
+.truffles-grid .qty-btn { border-color:var(--truffle); color:var(--truffle); }
+.truffles-grid .qty-btn:hover { background:var(--truffle); color:white; }
+.truffles-grid .qty-controls { border-top-color:rgba(139,94,60,0.2); }
  
 .seasonal-badge { position:absolute; top:8px; right:8px; background:#FFF3E0; color:#E67E22; font-size:9px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:2px 7px; border-radius:10px; }
 .check-mark { position:absolute; top:10px; right:10px; width:22px; height:22px; border-radius:50%; display:none; align-items:center; justify-content:center; color:white; font-size:12px; font-weight:700; }
@@ -189,6 +203,7 @@ header {
 .summary-category:first-child { margin-top:0; }
 .summary-category.pops { background:var(--teal-light); color:var(--teal-dark); }
 .summary-category.macs { background:var(--pink-light); color:#B03060; }
+.summary-category.truffles { background:var(--truffle-light); color:var(--truffle-dark); }
  
 .summary-items { margin-bottom:16px; }
 .summary-item { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); animation:slideIn 0.2s ease; }
@@ -198,6 +213,7 @@ header {
 .si-cases { font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; white-space:nowrap; }
 .si-cases.pop { background:var(--teal-light); color:var(--teal-dark); }
 .si-cases.mac { background:var(--pink-light); color:#B03060; }
+.si-cases.truffle { background:var(--truffle-light); color:var(--truffle-dark); }
  
 .summary-total-card { background:linear-gradient(135deg,var(--teal-dark),var(--teal)); border-radius:var(--radius); padding:20px; margin-bottom:18px; display:none; }
 .stc-label { font-size:11px; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; }
@@ -307,7 +323,24 @@ header {
       <p class="product-section-sub">Classic French-style macarons, naturally colored, soft and chewy with bold flavor combinations.</p>
       <div class="flavor-grid macs-grid" id="macsGrid"></div>
     </div>
- 
+
+    <div class="section-rule"></div>
+
+    <!-- ── TRUFFLES SECTION ── -->
+    <div class="product-section">
+      <div class="product-section-header">
+        <div class="product-section-icon truffles-icon">🍫</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <div class="product-section-title">Truffles</div>
+            <span class="product-section-tag truffles-tag">18 per box</span>
+          </div>
+        </div>
+      </div>
+      <p class="product-section-sub">Rich chocolate truffles, naturally flavored, hand-finished.</p>
+      <div class="flavor-grid truffles-grid" id="trufflesGrid"></div>
+    </div>
+
     <div class="section-divider"></div>
  
     <div class="section-title">Comments</div>
@@ -424,13 +457,19 @@ const MAC_EMOJIS = {
   'pistachio-mac-n':'💚','cinnamon-roll-mac-n':'🌀',
   'strawberry-cheesecake-mac-n':'🍰','birthday-cake-mac-n':'🎂',
 };
+const TRUFFLE_EMOJIS = {
+  'dark-chocolate-truffle-n':'🍫','milk-chocolate-truffle-n':'🍫',
+  'sea-salt-caramel-truffle-n':'🧂','hazelnut-truffle-n':'🌰',
+};
  
 function makeCard(flavor, type, gridClass) {
   const sel = selectedItems[flavor.id];
   const cases = sel ? sel.cases : 1;
   const emoji = type === 'pop'
     ? (POP_EMOJIS[flavor.id] || '🍭')
-    : (MAC_EMOJIS[flavor.id] || '🫶');
+    : type === 'mac'
+    ? (MAC_EMOJIS[flavor.id] || '🫶')
+    : (TRUFFLE_EMOJIS[flavor.id] || '🍫');
   const imgPath = `images/${flavor.id}.png`;
  
   return `
@@ -443,8 +482,8 @@ function makeCard(flavor, type, gridClass) {
         <img src="${imgPath}" alt="${flavor.name}"
              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:32px>${emoji}</span>'">
       </div>
-      <div class="flavor-name">${flavor.name} ${type === 'pop' ? 'Pop' : 'Macaron'}</div>
-      <div class="flavor-desc">${type === 'pop' ? '10-count' : '24-count'} case</div>
+      <div class="flavor-name">${flavor.name} ${type === 'pop' ? 'Pop' : type === 'mac' ? 'Macaron' : 'Truffle'}</div>
+      <div class="flavor-desc">${type === 'pop' ? '10-count case' : type === 'mac' ? '24-count case' : '18-count box'}</div>
       ${!flavor.available?'<div class="unavailable-note">Currently unavailable</div>':''}
       <div class="qty-controls" onclick="event.stopPropagation()">
         <button class="qty-btn" onclick="event.stopPropagation(); changeQty('${flavor.id}',-1)">−</button>
@@ -462,12 +501,17 @@ function renderGrids() {
     PRODUCTS.pops.flavors.natural.map(f => makeCard(f,'pop','pops-grid')).join('');
   document.getElementById('macsGrid').innerHTML =
     PRODUCTS.macarons.flavors.natural.map(f => makeCard(f,'mac','macs-grid')).join('');
+  if (PRODUCTS.truffles && PRODUCTS.truffles.flavors && PRODUCTS.truffles.flavors.natural) {
+    document.getElementById('trufflesGrid').innerHTML =
+      PRODUCTS.truffles.flavors.natural.map(f => makeCard(f,'truffle','truffles-grid')).join('');
+  }
 }
  
 function toggleItem(id, type) {
   let flavor;
   if (type === 'pop') flavor = PRODUCTS.pops.flavors.natural.find(f => f.id === id);
-  else flavor = PRODUCTS.macarons.flavors.natural.find(f => f.id === id);
+  else if (type === 'mac') flavor = PRODUCTS.macarons.flavors.natural.find(f => f.id === id);
+  else flavor = PRODUCTS.truffles.flavors.natural.find(f => f.id === id);
   if (!flavor || !flavor.available) return;
   if (selectedItems[id]) { delete selectedItems[id]; }
   else { selectedItems[id] = { flavor, type, cases: 1 }; }
@@ -500,6 +544,7 @@ function updateSummary() {
   // Build summary items — pops first then macs
   const pops = items.filter(i => i.type === 'pop');
   const macs = items.filter(i => i.type === 'mac');
+  const truffles = items.filter(i => i.type === 'truffle');
   let html = '';
   if (pops.length) {
     html += '<div class="summary-category pops">🍭 Mac Pops</div>';
@@ -523,13 +568,26 @@ function updateSummary() {
         <div class="si-cases mac">${cases} case${cases!==1?'s':''}</div>
       </div>`).join('');
   }
+  if (truffles.length) {
+    html += '<div class="summary-category truffles">🍫 Truffles</div>';
+    html += truffles.map(({flavor,cases}) => `
+      <div class="summary-item">
+        <div>
+          <div class="si-name">${flavor.name} Truffle</div>
+          <div class="si-detail">${cases * PRODUCTS.truffles.trufflesPerCase} truffles</div>
+        </div>
+        <div class="si-cases truffle">${cases} case${cases!==1?'s':''}</div>
+      </div>`).join('');
+  }
   document.getElementById('summaryItems').innerHTML = html;
  
   const popCases = pops.reduce((s,i)=>s+i.cases,0);
   const macCases = macs.reduce((s,i)=>s+i.cases,0);
+  const truffleCases = truffles.reduce((s,i)=>s+i.cases,0);
   const subParts = [];
   if (popCases) subParts.push(`${popCases} pop case${popCases!==1?'s':''}`);
   if (macCases) subParts.push(`${macCases} mac case${macCases!==1?'s':''}`);
+  if (truffleCases) subParts.push(`${truffleCases} truffle box${truffleCases!==1?'es':''}`);
  
   document.getElementById('totalCard').style.display = 'block';
   document.getElementById('totalCases').textContent = totalCases;
@@ -566,8 +624,10 @@ async function submitOrder() {
   const items = Object.values(selectedItems);
   const totalCases = items.reduce((s,i)=>s+i.cases,0);
   const productDetail = items.map(({flavor,type,cases}) => {
-    const count = type==='pop' ? cases*PRODUCTS.pops.popsPerCase : cases*24;
-    return `${cases} cases Natural ${flavor.name} ${type==='pop'?'Pop':'Macaron'} (${count} units)`;
+    const count = type==='pop' ? cases*PRODUCTS.pops.popsPerCase : type==='mac' ? cases*24 : cases*PRODUCTS.truffles.trufflesPerCase;
+    const label = type==='pop' ? 'Pop' : type==='mac' ? 'Macaron' : 'Truffle';
+    const unitWord = type==='truffle' ? 'boxes' : 'cases';
+    return `${cases} ${unitWord} Natural ${flavor.name} ${label} (${count} units)`;
   }).join(' / ');
  
   const orderData = {
@@ -587,9 +647,9 @@ async function submitOrder() {
     newCustomer: document.getElementById('newCustomer').value,
     items: items.map(({flavor,type,cases}) => ({
       flavorId:flavor.id, flavorName:flavor.name,
-      productType: type==='pop'?'Mac Pop':'Macaron',
+      productType: type==='pop'?'Mac Pop':type==='mac'?'Macaron':'Truffle',
       sku: flavor.sku||flavor.name, coloring:'Natural',
-      cases, units: type==='pop'?cases*PRODUCTS.pops.popsPerCase:cases*24,
+      cases, units: type==='pop'?cases*PRODUCTS.pops.popsPerCase:type==='mac'?cases*24:cases*PRODUCTS.truffles.trufflesPerCase,
     })),
     totalCases, productDetail,
     comments: document.getElementById('comments').value.trim(),
