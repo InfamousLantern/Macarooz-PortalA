@@ -69,9 +69,9 @@ const PRODUCTS = {
     trufflesPerCase: 18,
     flavors: {
       natural: [
-        { id: "dark-chocolate-truffle-n",   name: "Dark Chocolate",    sku: "Dark Chocolate Truffle",    available: true },
-        { id: "milk-chocolate-truffle-n",   name: "Milk Chocolate",    sku: "Milk Chocolate Truffle",    available: true },
-        { id: "sea-salt-caramel-truffle-n", name: "Sea Salt Caramel",  sku: "Sea Salt Caramel Truffle",  available: true },
+        { id: "sugar-cookie-truffle-n",   name: "Sugar Cookie",    sku: "Sugar Cookie Truffle",    available: true },
+        { id: "snickerdoodle-truffle-n",   name: "Snickerdoodle",    sku: "Snickerdoodle Truffle",    available: true },
+        
         // Add more truffle flavors here, same pattern:
         // { id: "hazelnut-truffle-n", name: "Hazelnut", sku: "Hazelnut Truffle", available: true },
       ]
