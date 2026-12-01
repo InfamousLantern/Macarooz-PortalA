@@ -333,11 +333,11 @@ header {
         <div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
             <div class="product-section-title">Truffles</div>
-            <span class="product-section-tag truffles-tag">18 per box</span>
+            <span class="product-section-tag truffles-tag">18 truffles per case</span>
           </div>
         </div>
       </div>
-      <p class="product-section-sub">Rich chocolate truffles, naturally flavored, hand-finished.</p>
+      <p class="product-section-sub">Made from our macaron, naturally flavored and hand-finished.</p>
       <div class="flavor-grid truffles-grid" id="trufflesGrid"></div>
     </div>
 
@@ -483,7 +483,7 @@ function makeCard(flavor, type, gridClass) {
              onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:32px>${emoji}</span>'">
       </div>
       <div class="flavor-name">${flavor.name} ${type === 'pop' ? 'Pop' : type === 'mac' ? 'Macaron' : 'Truffle'}</div>
-      <div class="flavor-desc">${type === 'pop' ? '10-count case' : type === 'mac' ? '24-count case' : '18-count box'}</div>
+      <div class="flavor-desc">${type === 'pop' ? '10-count case' : type === 'mac' ? '24-count case' : '18-count case'}</div>
       ${!flavor.available?'<div class="unavailable-note">Currently unavailable</div>':''}
       <div class="qty-controls" onclick="event.stopPropagation()">
         <button class="qty-btn" onclick="event.stopPropagation(); changeQty('${flavor.id}',-1)">−</button>
@@ -587,7 +587,7 @@ function updateSummary() {
   const subParts = [];
   if (popCases) subParts.push(`${popCases} pop case${popCases!==1?'s':''}`);
   if (macCases) subParts.push(`${macCases} mac case${macCases!==1?'s':''}`);
-  if (truffleCases) subParts.push(`${truffleCases} truffle box${truffleCases!==1?'es':''}`);
+  if (truffleCases) subParts.push(`${truffleCases} truffle case${truffleCases!==1?'s':''}`);
  
   document.getElementById('totalCard').style.display = 'block';
   document.getElementById('totalCases').textContent = totalCases;
@@ -626,7 +626,7 @@ async function submitOrder() {
   const productDetail = items.map(({flavor,type,cases}) => {
     const count = type==='pop' ? cases*PRODUCTS.pops.popsPerCase : type==='mac' ? cases*24 : cases*PRODUCTS.truffles.trufflesPerCase;
     const label = type==='pop' ? 'Pop' : type==='mac' ? 'Macaron' : 'Truffle';
-    const unitWord = type==='truffle' ? 'boxes' : 'cases';
+    const unitWord = 'cases';
     return `${cases} ${unitWord} Natural ${flavor.name} ${label} (${count} units)`;
   }).join(' / ');
  
@@ -737,4 +737,3 @@ updateSummary();
 </body>
 </html>
 </html>
- 
