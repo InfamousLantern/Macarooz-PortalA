@@ -458,7 +458,7 @@ const MAC_EMOJIS = {
   'strawberry-cheesecake-mac-n':'🍰','birthday-cake-mac-n':'🎂',
 };
 const TRUFFLE_EMOJIS = {
-  'dark-chocolate-truffle-n':'🍫','milk-chocolate-truffle-n':'🍫',
+  'dark-chocolate-truffle-n':'🍬','milk-chocolate-truffle-n':'🍬',
   'sea-salt-caramel-truffle-n':'🧂','hazelnut-truffle-n':'🌰',
 };
  
@@ -469,7 +469,7 @@ function makeCard(flavor, type, gridClass) {
     ? (POP_EMOJIS[flavor.id] || '🍭')
     : type === 'mac'
     ? (MAC_EMOJIS[flavor.id] || '🫶')
-    : (TRUFFLE_EMOJIS[flavor.id] || '🍫');
+    : (TRUFFLE_EMOJIS[flavor.id] || '🍬');
   const imgPath = `images/${flavor.id}.png`;
  
   return `
