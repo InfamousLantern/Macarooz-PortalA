@@ -56,7 +56,7 @@ const PRODUCTS = {
   },
 
   // ============================================================
-  // TRUFFLES — new line, 18 per box.
+  // TRUFFLES — new line, 18 per clamshell. Works exactly like pops and macarons.
   // EDIT THE FLAVORS BELOW to your real truffle flavors.
   // Same rules as pops/macs: set available:true to show a flavor,
   // false (or comment the line out with //) to hide it.
@@ -65,13 +65,12 @@ const PRODUCTS = {
   // ============================================================
   truffles: {
     label: "Truffles",
-    description: "18-count box",
+    description: "18-count clamshell",
     trufflesPerCase: 18,
     flavors: {
       natural: [
         { id: "sugar-cookie-truffle-n",   name: "Sugar Cookie",    sku: "Sugar Cookie Truffle",    available: true },
         { id: "snickerdoodle-truffle-n",   name: "Snickerdoodle",    sku: "Snickerdoodle Truffle",    available: true },
-        
         // Add more truffle flavors here, same pattern:
         // { id: "hazelnut-truffle-n", name: "Hazelnut", sku: "Hazelnut Truffle", available: true },
       ]
